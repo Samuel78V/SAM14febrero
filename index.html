@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para mi amor 💙</title>
+
+<style>
+body{
+    margin:20xp;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0052D4, #4364F7, #6FB1FC);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+}
+
+.boton{
+    display:inline-block;
+    margin-top:20px;
+    padding:10px 20px;
+    background:#0052D4;
+    color:white;
+    text-decoration:none;
+    border-radius:20px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.boton:hover{
+    background:#003c9e;
+    transform:scale(1.1);
+}
+
+.tarjeta{
+    background:#ffffff;
+    color:#333;
+    width:250px;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.arbol{
+    font-size:80px;
+}
+
+.contador{
+    margin-top:15px;
+    font-size:18px;
+}
+
+.corazones{
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+    font-size: 25px;
+    filter: brightness(1.8) saturate(1.10);
+}
+
+.corazones span{
+    position:absolute;
+    color:rgba(255,255,255,0.3);
+    animation:flotar 10s linear infinite;
+    font-size:20px;
+}
+
+@keyframes flotar{
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="corazones">
+    <span style="left:10%;">💙</span>
+    <span style="left:30%; animation-duration:12s;">❤️</span>
+    <span style="left:50%; animation-duration:8s;">💙</span>
+    <span style="left:70%; animation-duration:15s;">❤️</span>
+    <span style="left:90%; animation-duration:11s;">💙</span>
+</div>
+
+<div class="tarjeta">
+    <img src="https://media.tenor.com/woNWj1bHQ3QAAAAi/disney-love.gif" class="gif-principal" alt="corazones"
+    <p>  Hola dejame decrite algo...</p>
+    <div class="contador" id="contador"></div>
+    <a href="pagina2.html" class="boton">Pulsa aquí 💙</a>
+</div>
+
+<script>
+// CAMBIA ESTA FECHA POR LA TUYA
+let fechaInicio = new Date("2025-09-13 00:00:00").getTime();
+
+setInterval(function(){
+    let ahora = new Date().getTime();
+    let diferencia = ahora - fechaInicio;
+
+    let dias = Math.floor(diferencia / (1000*60*60*24));
+    let horas = Math.floor((diferencia % (1000*60*60*24)) / (1000*60*60));
+    let minutos = Math.floor((diferencia % (1000*60*60)) / (1000*60));
+    let segundos = Math.floor((diferencia % (1000*60)) / 1000);
+
+    document.getElementById("contador").innerHTML =
+        dias + " días " +
+        horas + " horas " +
+        minutos + " minutos " +
+        segundos + " segundos 💕";
+},1000);
+</script>
+
+</body>
+</html>
